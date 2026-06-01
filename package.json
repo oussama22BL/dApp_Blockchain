@@ -1,0 +1,15 @@
+{
+  "name": "tp03-blockchain-dapp",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "ganache": "node scripts/start-ganache.js 7545",
+    "compile": "truffle compile",
+    "migrate": "truffle migrate --reset",
+    "migrate:client": "truffle migrate --reset --network development",
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "preview": "npm --prefix client run preview",
+    "test": "truffle test"
+  }
+}
