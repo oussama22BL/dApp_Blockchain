@@ -8,24 +8,47 @@ export default function ConverterPage({ chain }) {
   const [result, setResult] = useState("");
   const contract = chain.contracts.CryptoConverter;
 
+  const etherToWei = async () => {
+    const result = await contract.methods.etherEnWei(ether).call();
+    setResult(`${ether} ether = ${result} wei`);
+  };
+
+  const weiToEther = async () => {
+    const result = await contract.methods.weiEnEther(wei).call();
+    setResult(`${wei} wei = ${result} ether`);
+  };
+
   return (
     <ExerciseLayout number="2" title="Conversion Ether et Wei" result={result} chain={chain}>
-      <div className="form-grid">
+      
+      {/* Section: Conversion Ether vers Wei */}
+      <div className="form-section">
+        <h3>🔄 Ether vers Wei</h3>
         <FormRow label="Montant en Ether">
-          <input type="number" min="0" value={ether} onChange={(e) => setEther(e.target.value)} />
+          <input type="number" min="0" step="0.001" value={ether} onChange={(e) => setEther(e.target.value)} />
         </FormRow>
+        <div className="actions">
+          <button disabled={!contract} onClick={etherToWei}>
+            etherEnWei()
+          </button>
+        </div>
+      </div>
+
+      <hr />
+
+      {/* Section: Conversion Wei vers Ether */}
+      <div className="form-section">
+        <h3>🔄 Wei vers Ether</h3>
         <FormRow label="Montant en Wei">
           <input type="number" min="0" value={wei} onChange={(e) => setWei(e.target.value)} />
         </FormRow>
+        <div className="actions">
+          <button disabled={!contract} onClick={weiToEther}>
+            weiEnEther()
+          </button>
+        </div>
       </div>
-      <div className="actions">
-        <button disabled={!contract} onClick={async () => setResult(`${ether} ether = ${await contract.methods.etherEnWei(ether).call()} wei`)}>
-          etherEnWei()
-        </button>
-        <button disabled={!contract} onClick={async () => setResult(`${wei} wei = ${await contract.methods.weiEnEther(wei).call()} ether`)}>
-          weiEnEther()
-        </button>
-      </div>
+
     </ExerciseLayout>
   );
 }

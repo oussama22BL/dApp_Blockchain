@@ -16,28 +16,72 @@ export default function StringsPage({ chain }) {
     setResult(`Message enregistre: ${message}`);
   };
 
+  const getMessage = async () => {
+    const msg = await contract.methods.getMessage().call();
+    setResult(msg);
+  };
+
+  const concatenate = async () => {
+    const result = await contract.methods.concatener(a, b).call();
+    setResult(result);
+  };
+
+  const concatenateWMessage = async () => {
+    const result = await contract.methods.concatenerAvec(b).call();
+    setResult(result);
+  };
+
+  const getLength = async () => {
+    const length = await contract.methods.longueur(a).call();
+    setResult(`Longueur = ${length}`);
+  };
+
+  const compare = async () => {
+    const isSame = await contract.methods.comparer(a, b).call();
+    setResult(isSame ? "✓ Les chaines sont identiques" : "✗ Les chaines sont differentes");
+  };
+
   return (
     <ExerciseLayout number="3" title="Gestion des chaines de caracteres" result={result} chain={chain}>
-      <FormRow label="Message">
-        <input value={message} onChange={(e) => setMessage(e.target.value)} />
-      </FormRow>
-      <div className="actions">
-        <button onClick={saveMessage} disabled={!contract || !chain.account}>setMessage()</button>
-        <button onClick={async () => setResult(await contract.methods.getMessage().call())} disabled={!contract}>getMessage()</button>
+      
+      {/* Section 1: Message */}
+      <div className="form-section">
+        <h3>📝 Message Persistant</h3>
+        <FormRow label="Message">
+          <input value={message} onChange={(e) => setMessage(e.target.value)} />
+        </FormRow>
+        <div className="actions">
+          <button onClick={saveMessage} disabled={!contract || !chain.account}>setMessage()</button>
+          <button onClick={getMessage} disabled={!contract}>getMessage()</button>
+        </div>
       </div>
 
       <hr />
 
-      <div className="form-grid">
-        <FormRow label="Chaine a"><input value={a} onChange={(e) => setA(e.target.value)} /></FormRow>
-        <FormRow label="Chaine b"><input value={b} onChange={(e) => setB(e.target.value)} /></FormRow>
+      {/* Section 2: Concatenation */}
+      <div className="form-section">
+        <h3>➕ Concatenation</h3>
+        <div className="form-grid">
+          <FormRow label="Chaine a"><input value={a} onChange={(e) => setA(e.target.value)} /></FormRow>
+          <FormRow label="Chaine b"><input value={b} onChange={(e) => setB(e.target.value)} /></FormRow>
+        </div>
+        <div className="actions">
+          <button disabled={!contract} onClick={concatenate}>concatener()</button>
+          <button disabled={!contract} onClick={concatenateWMessage}>concatenerAvec()</button>
+        </div>
       </div>
-      <div className="actions">
-        <button disabled={!contract} onClick={async () => setResult(await contract.methods.concatener(a, b).call())}>concatener()</button>
-        <button disabled={!contract} onClick={async () => setResult(await contract.methods.concatenerAvec(b).call())}>concatenerAvec()</button>
-        <button disabled={!contract} onClick={async () => setResult(`Longueur = ${await contract.methods.longueur(a).call()}`)}>longueur()</button>
-        <button disabled={!contract} onClick={async () => setResult((await contract.methods.comparer(a, b).call()) ? "Les chaines sont identiques" : "Les chaines sont differentes")}>comparer()</button>
+
+      <hr />
+
+      {/* Section 3: Analyse */}
+      <div className="form-section">
+        <h3>🔎 Analyse de Chaines</h3>
+        <div className="actions">
+          <button disabled={!contract} onClick={getLength}>longueur()</button>
+          <button disabled={!contract} onClick={compare}>comparer()</button>
+        </div>
       </div>
+
     </ExerciseLayout>
   );
 }

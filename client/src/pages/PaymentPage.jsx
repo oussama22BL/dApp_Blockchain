@@ -22,21 +22,50 @@ export default function PaymentPage({ chain }) {
     setResult("Solde retire vers le destinataire");
   };
 
+  const getBalance = async () => {
+    const balance = await contract.methods.getBalance().call();
+    setResult(`Solde = ${chain.web3.utils.fromWei(balance, "ether")} ETH`);
+  };
+
+  const getRecipient = async () => {
+    const recipient = await contract.methods.recipient().call();
+    setResult(`Destinataire = ${recipient}`);
+  };
+
   return (
     <ExerciseLayout number="8" title="Paiement avec msg.sender et msg.value" result={result} chain={chain}>
-      <FormRow label="Montant en Ether">
-        <input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
-      </FormRow>
-      <div className="actions">
-        <button disabled={!contract || !chain.account || !chain.web3} onClick={pay}>receivePayment()</button>
-        <button disabled={!contract || !chain.account} onClick={withdraw}>withdraw()</button>
-        <button disabled={!contract || !chain.web3} onClick={async () => setResult(`Solde = ${chain.web3.utils.fromWei(await contract.methods.getBalance().call(), "ether")} ETH`)}>
-          getBalance()
-        </button>
-        <button disabled={!contract} onClick={async () => setResult(`Destinataire = ${await contract.methods.recipient().call()}`)}>
-          recipient()
-        </button>
+      
+      {/* Section: Transfert */}
+      <div className="form-section">
+        <h3>💰 Transfert d'Ether</h3>
+        <FormRow label="Montant en Ether">
+          <input type="number" min="0" step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        </FormRow>
+        <div className="actions">
+          <button disabled={!contract || !chain.account || !chain.web3} onClick={pay}>
+            receivePayment()
+          </button>
+          <button disabled={!contract || !chain.account} onClick={withdraw}>
+            withdraw()
+          </button>
+        </div>
       </div>
+
+      <hr />
+
+      {/* Section: Informations */}
+      <div className="form-section">
+        <h3>📋 Informations du Contrat</h3>
+        <div className="actions">
+          <button disabled={!contract || !chain.web3} onClick={getBalance}>
+            getBalance()
+          </button>
+          <button disabled={!contract} onClick={getRecipient}>
+            recipient()
+          </button>
+        </div>
+      </div>
+
     </ExerciseLayout>
   );
 }
