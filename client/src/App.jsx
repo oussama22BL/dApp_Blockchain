@@ -28,7 +28,7 @@ function Home({ chain }) {
       <section className="home-hero">
         <div>
           <p className="eyebrow">Blockchain et Web3</p>
-          <h1>dApp des exercices Solidity TP 3</h1>
+          <h1>dApp des exercices Solidity</h1>
           <p className="intro">
             Interface ReactJS pour tester les 8 contrats Solidity avec Truffle, Ganache et Web3.js.
           </p>
